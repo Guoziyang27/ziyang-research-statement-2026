@@ -1,6 +1,14 @@
 \documentclass{researchstatement}
 
-\hypersetup{pdftitle={Ziyang Guo - RegLab Postdoctoral Fellowship Cover Letter},pdfauthor={Ziyang Guo}}
+% Version selection: true = JHU DSAI; false = Stanford RegLab.
+\newif\ifjhuversion
+\jhuversiontrue
+
+\ifjhuversion
+  \hypersetup{pdftitle={Ziyang Guo - JHU DSAI Postdoctoral Fellowship Cover Letter},pdfauthor={Ziyang Guo}}
+\else
+  \hypersetup{pdftitle={Ziyang Guo - RegLab Postdoctoral Fellowship Cover Letter},pdfauthor={Ziyang Guo}}
+\fi
 
 % Letterhead adapted from Fumeng Yang's Northwestern cover letter:
 % https://www.fmyang.com/files/statements/GENERIC-letter_2023.pdf
@@ -11,18 +19,16 @@
 
 \begin{document}
 
-% Keep the statement's body font, with spacing that accommodates the letterhead
-% within RegLab's 1.5-page limit.
+% Shared typography and contact footer for both application versions.
 \microtypesetup{expansion=false}
 \setlength{\emergencystretch}{1em}
 \setlength{\parfillskip}{0pt plus 1fil}
 \def\nespace{\hskip\fontdimen2\font minus\fontdimen4\font\relax}
-\frenchspacing 
+\frenchspacing
 \raggedbottom
 \setstretch{1.3}
 \fontsize{11pt}{11pt}\selectfont
 
-% The reference uses a contact footer on both pages.
 \fancyhf{}
 \fancyfoot[L]{{\setstretch{1}\fontsize{7pt}{8pt}\selectfont
   \textcolor{northwesternpurple}{Ziyang Guo}\contactseparator
@@ -46,17 +52,33 @@
 \end{minipage}\par
 
 \vspace{12pt}
-\today\par
+\ifjhuversion
+  % Preserve the JHU draft date; update before submission.
+  November 15, 2026\par
+\else
+  \today\par
+\fi
 
 \vspace{8pt}
 {\setstretch{1}\fontsize{9pt}{11pt}\selectfont
-RegLab Search Committee\\
-Stanford University\\
-559 Nathan Abbott Way\\
-Stanford, CA 94305\par}
+\ifjhuversion
+  Postdoctoral Fellowship Search Committee\\
+  Data Science and AI Institute\\
+  Johns Hopkins University\\
+  6225 Smith Avenue\\
+  Baltimore, MD 21209\par
+\else
+  RegLab Search Committee\\
+  Stanford University\\
+  559 Nathan Abbott Way\\
+  Stanford, CA 94305\par
+\fi}
 
 \vspace{10pt}
-
-\input{tex/reglab-cover-letter}
+\ifjhuversion
+  \input{tex/jhu-cover-letter}
+\else
+  \input{tex/reglab-cover-letter}
+\fi
 
 \end{document}

@@ -1,11 +1,77 @@
 # template-research-statement
 
+## Johns Hopkins DSAI application version (November 2026)
+
+All research statement versions use `research-statement.tex`. Select the
+version using the two switches near the top of that file:
+
+| Version | JHU switch | DSI switch |
+| --- | --- | --- |
+| JHU (default) | `\jhuversiontrue` | `\dsiversionfalse` |
+| UChicago DSI | `\jhuversionfalse` | `\dsiversiontrue` |
+| Original | `\jhuversionfalse` | `\dsiversionfalse` |
+
+Enabling both versions produces a configuration error. JHU-specific spacing,
+page breaks, footer, and bibliography formatting are conditional in the shared
+entry point. The JHU narrative remains in `tex/jhu-version/`.
+
+Both cover letters use `cover-letter.tex`, with a single independent switch:
+`\jhuversiontrue` selects JHU (the default), and `\jhuversionfalse` selects
+RegLab. This switches the PDF title, date, recipient, and body while sharing
+the Northwestern letterhead, typography, and contact footer. The body files
+remain `tex/jhu-cover-letter.tex` and `tex/reglab-cover-letter.tex`.
+The research statement and cover letter switches are set separately.
+The existing UChicago narrative and both cover-letter bodies are unchanged.
+
+The [Interfolio posting](https://apply.interfolio.com/196237), checked directly
+on November 15, 2026, requests a cover letter, CV, research statement
+**(1–2 pages preferred)**, and two reference letters. It does not state that
+references are excluded from the preferred length. This draft therefore uses
+**two pages including references**, with a **one-page cover letter**.
+The deadline is **December 11, 2026, at 11:59 p.m. Eastern Time**. The
+[program](https://ai.jhu.edu/careers/postdoctoral-fellowship-program/) begins
+in Fall 2027 and is intended to span two years, with second-year renewal
+conditional on performance, funding, and relevant research.
+
+The adaptation retains decision-theoretic complementarity as the core agenda,
+uses scientific review as the immediate application, and proposes clinical
+decision support as a Hopkins extension. Faculty named as prospective fits,
+prioritizing established researchers with substantive connections, are:
+
+- **Mark Dredze:** reader-centered language-system evaluation that accounts for
+  expertise and informational needs; see his
+  [current profile](https://www.cs.jhu.edu/~mdredze/) and
+  [Information Satisfaction paper listing](https://www.cs.jhu.edu/~mdredze/publications/).
+- **Suchi Saria:** reliable clinical AI and human-machine teaming; see her
+  [Malone Center profile and affiliations](https://malonecenter.jhu.edu/people/suchi-saria/)
+  and [medical decision-making project](https://malonecenter.jhu.edu/projects/human-machine-teaming-for-medical-decision-making/).
+- **Benjamin Van Durme:** information-seeking agents and verifiable language
+  generation for evidence-grounded assistance; see his
+  [research overview](https://www.cs.jhu.edu/~vandurme/research.html).
+
+These are proposed research connections, not confirmed mentoring arrangements.
+The drafts preserve the distinction between the ILIV-SHAP human experiment
+and ComplLLM evaluations, and between checklist consistency against reference
+judgments and objective scientific quality. The cover letter's date is fixed
+at November 15, 2026; update it before submission. Degree completion remains
+“expected in 2027,” as in the existing letter.
+
+Compile and refresh the delivery copies from the repository root:
+
+```sh
+latexmk -xelatex -outdir=output/build/jhu research-statement.tex
+latexmk -xelatex -outdir=output/build/jhu cover-letter.tex
+cp output/build/jhu/research-statement.pdf output/pdf/ziyang-guo-jhu-research-statement.pdf
+cp output/build/jhu/cover-letter.pdf output/pdf/ziyang-guo-jhu-cover-letter.pdf
+```
+
 ## UChicago DSI Scholars application version (November 2026)
 
-`research-statement.tex` defaults to the DSI version and inputs five files in
-`tex/dsi-3-page-version/`: introduction, current work, scientific review,
-future work, and UChicago fit. The original files in `tex/2-page-version/`
-remain unchanged; set `\dsiversionfalse` in the entry point to compile them.
+Set `\jhuversionfalse` and `\dsiversiontrue` in `research-statement.tex`
+to compile the DSI version. It inputs introduction, current work, future work,
+and UChicago fit from `tex/dsi-3-page-version/`; the separate scientific-review
+section remains commented out. The original files in `tex/2-page-version/`
+remain unchanged; set both version switches to false to compile them.
 
 The [DSI Scholars requirements and FAQ](https://datascience.uchicago.edu/research/postdoctoral-programs/dsi-scholars/)
 allow three pages of research narrative **excluding references**. This version
@@ -33,8 +99,9 @@ The submission copy is `output/pdf/ziyang-guo-dsi-research-statement.pdf`.
 
 ## RegLab application version (October 2026)
 
-The RegLab cover letter is in `tex/reglab-cover-letter.tex`, with its entry point
-in `cover-letter-reglab.tex`. It uses the statement's `researchstatement` class
+The RegLab cover letter is in `tex/reglab-cover-letter.tex`. Set
+`\jhuversionfalse` in the shared `cover-letter.tex` entry point to select it.
+It retains the automatic `\today` date. It uses the statement's `researchstatement` class
 and body font, with a Northwestern Computer Science letterhead adapted from
 [Fumeng Yang's reference letter](https://www.fmyang.com/files/statements/GENERIC-letter_2023.pdf).
 The vector wordmark in `pic/northwestern-cs-letterhead.pdf` was extracted from
@@ -45,8 +112,8 @@ The compiled application PDF is
 `output/pdf/ziyang-guo-reglab-cover-letter.pdf`. Compile from the repository root:
 
 ```sh
-latexmk -xelatex cover-letter-reglab.tex
-latexmk -xelatex template-RS.tex
+latexmk -xelatex -outdir=output/build/reglab cover-letter.tex
+cp output/build/reglab/cover-letter.pdf output/pdf/ziyang-guo-reglab-cover-letter.pdf
 ```
 
 The cover letter addresses the [RegLab posting](https://hai.stanford.edu/research/fellowship-programs#reglab)'s

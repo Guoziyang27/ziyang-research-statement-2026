@@ -1,0 +1,26 @@
+
+\textbf{Future agenda: creating benchmarks and datasets for complementarity over domain exports in complex realistic tasks.}
+One of the challenges of extending the complementary measurements to general decision-making scenarios is that many settings, such as scientific review and student assignment grading, often lack a single, well-defined ground truth and a utility function that can be directly observable.
+% Current AI evaluation asks whether an agent matches or beats experts---the wrong target in many domains where humans remain in control. 
+I will develop benchmarks that allow for multiple downstream outcomes of interest and a family of scoring rules representing different decision utility functions.
+My ongoing work uses scientific review as a starting point, where I compare the LLM-written reviews against the review signals already supplied by human reviewers.
+I use conference decisions and historical citations as downstream outcome and the family of V-shaped scoring rules covering all binary decision utility.
+% I will distinguish information from just being informative on the decision utility and the information that offers \emph{additional} decision value conditioning on strong expert (human) decisions.
+% My ongoing work auditing LLM-generated peer reviews instantiates this program: how to design LLM agentic system to maximize the output complementarity.
+% Evaluations will hold out papers and test transfer across venues to assess whether complementary value generalizes beyond the corpus used to develop an assistant.
+These benchmarks will provide both a diagnostic for deciding where AI assistance is useful and an objective for designing systems to address specific gaps in expert information in the scientific review scenario.
+
+\textbf{Future agenda: eliciting expert knowledge for complementary agents.}
+Realizing complementarity in practice requires the designer of AI agents knowing what experts already know, yet a final decision reveals only part of it, concealing the tacit reasoning behind it.
+Measured complementarity therefore depends on how the expert baseline is elicited.
+Working with domain experts, I will use methods such as interview and document analysis to study how richer elicitation of provisional judgments, confidence, and supporting information changes estimates of information value.
+I will evaluate the elicitation formats by how measures of complementarity predict the realized performance improvement from the human-AI collaboration.
+I will then train agents to complement these elicited baselines, and study how design choices, such as the timing and length of presenting agent supports, determine how much of the theoretical value is realized in behavioral decisions.
+My current work~\citep{liu2026checklists} offers a preliminary result, where we show that careful designed LLM-generated checklist over human-written reviews can improve the consistency of scientific peer review.
+Together, these future directions aim to make complementarity an approvable design target for AI decision-support agents in complex, realistic scenarios.
+% \textbf{Research plan: from retrospective value to prospective benefit.}
+% I will begin with retrospective audits and benchmark construction, then use the resulting estimands to train and compare complementary assistants, and finally evaluate selected interventions with domain experts.
+% Studies will randomize access to assistance, recording initial and revised judgments in assisted and unaided conditions to compare estimated information value with realized gains.
+% I will vary when evidence is shown and how it is organized, including checklist formats, to test whether experts use new evidence without losing valuable private information.
+% Evaluation will account for decision quality, verification effort, and correlated errors across collaborators.
+% The intended outputs are reusable benchmarks, methods for estimating and optimizing complementary value, and evidence about when these methods improve scientific decisions.
