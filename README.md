@@ -1,5 +1,65 @@
 # template-research-statement
 
+## Cover letters (reorganized December 2026)
+
+Two root files, both compiled with XeLaTeX from the repository root:
+
+- `cover-letter.tex` produces one letter. Set the program on its
+  `\Program` line (for example `\providecommand{\Program}{citp}`); the
+  available names are listed at the top of the file.
+- `cover-letters-overview.tex` shows every letter at once: dummy letterhead,
+  shared content with `[placeholders]`, one block of identifiers and specific
+  paragraphs per application, shared ending.
+
+The content they pull from is in `cover-letters/`:
+
+| File | Purpose |
+| --- | --- |
+| `cover-letters/shared.tex` | The content shared by all letters, in four `\ifcase` parts: starting paragraph, previous research, future work, and ending. The research and future-work paragraphs are condensed from the research statement (`tex/2_current_work.tex`, `tex/3_future_work.tex`). Edit once, every letter updates. |
+| `cover-letters/format.tex` | Northwestern letterhead, typography, footer, and `\MakeCoverLetter`. |
+| `cover-letters/body/<id>.tex` | One per application, in two parts. Fields (`\ifLetterSetup` branch): recipient, salutation, and the identifiers used in the shared opening (`\ProgramName`, `\StartTerm`, and `\FitPhrase`, one full sentence that closes the opening). Text (`\else` branch): one paragraph on the specific fit with the program or lab. |
+
+Letters on the [application tracker](https://docs.google.com/spreadsheets/d/1tbn0dQ7_AQ-DJlG4hPgbSU0k6vb4RYJt8DK7s_K24vc/edit),
+in deadline order: `citp`, `cornell`, `simons-resolution`, `princeton-nam`,
+`sail`, `dartmouth`. `jhu` (deadline December 11, not on the tracker) uses the
+shared paragraphs too. The Cornell, SAIL, and Dartmouth postings do not list a
+cover letter, so those three are optional. `reglab` predates the
+shared file: it sets `\LetterStandalonetrue` and its text part is the full
+original letter. It appears at the end of the overview.
+
+To add a letter, copy a `body/<id>.tex`, list its name in `cover-letter.tex`,
+and add a `\ProgramBlock{<id>}` line to `cover-letters-overview.tex`. Each
+letter is: salutation, three shared paragraphs, one fit paragraph, shared
+ending. It fits one page only if the fit paragraph stays within 8 lines (about
+790 characters, 115 to 130 words) and the opening within 7; the shared research
+and future-work paragraphs currently fill their last lines, so adding words
+there adds a line to every letter.
+
+The letter text is read from the files at the spot where it is typeset, not
+stored in macros, so SyncTeX works: in VS Code with LaTeX Workshop, Cmd+click
+text in the PDF to jump to its line in `shared.tex` or the body file, and
+Cmd+Option+J to go from a source line to the PDF. Text that comes from a field
+(recipient, salutation, the three identifiers) jumps to the root file instead.
+
+```sh
+latexmk -xelatex cover-letter.tex
+latexmk -xelatex cover-letters-overview.tex
+```
+
+To build a letter without editing the file, pass the program on the command
+line:
+
+```sh
+latexmk -xelatex -outdir=output/build/cover-letters -jobname=jhu -usepretex='\def\Program{jhu}' cover-letter.tex
+```
+
+Faculty named in the new letters are proposed connections drawn from program
+and faculty pages checked on December 4, 2026, not confirmed mentoring
+arrangements: Kleinberg and Joachims (Cornell); Lombrozo, Russakovsky, and
+Griffiths (Princeton NAM); Brunskill, Hashimoto, and Yang (SAIL); Chang and Singh
+(Dartmouth, named in the posting). The Simons letter names the Institute's
+research pods instead of individuals.
+
 ## Johns Hopkins DSAI application version (November 2026)
 
 All research statement versions use `research-statement.tex`. Select the
@@ -15,13 +75,8 @@ Enabling both versions produces a configuration error. JHU-specific spacing,
 page breaks, footer, and bibliography formatting are conditional in the shared
 entry point. The JHU narrative remains in `tex/jhu-version/`.
 
-Both cover letters use `cover-letter.tex`, with a single independent switch:
-`\jhuversiontrue` selects JHU (the default), and `\jhuversionfalse` selects
-RegLab. This switches the PDF title, date, recipient, and body while sharing
-the Northwestern letterhead, typography, and contact footer. The body files
-remain `tex/jhu-cover-letter.tex` and `tex/reglab-cover-letter.tex`.
-The research statement and cover letter switches are set separately.
-The existing UChicago narrative and both cover-letter bodies are unchanged.
+The JHU cover letter body is `cover-letters/body/jhu.tex`; select `jhu` in
+`cover-letter.tex` (see the cover letters section above).
 
 The [Interfolio posting](https://apply.interfolio.com/196237), checked directly
 on November 15, 2026, requests a cover letter, CV, research statement
@@ -60,9 +115,29 @@ Compile and refresh the delivery copies from the repository root:
 
 ```sh
 latexmk -xelatex -outdir=output/build/jhu research-statement.tex
-latexmk -xelatex -outdir=output/build/jhu cover-letter.tex
+latexmk -xelatex -outdir=output/build/cover-letters -jobname=jhu -usepretex='\def\Program{jhu}' cover-letter.tex
 cp output/build/jhu/research-statement.pdf output/pdf/ziyang-guo-jhu-research-statement.pdf
-cp output/build/jhu/cover-letter.pdf output/pdf/ziyang-guo-jhu-cover-letter.pdf
+cp output/build/cover-letters/jhu.pdf output/pdf/ziyang-guo-jhu-cover-letter.pdf
+```
+
+## Princeton CITP cover letter (December 2026)
+
+The CITP letter body is `cover-letters/body/citp.tex`; select `citp` in
+`cover-letter.tex`. Its date is `\today`. Its first two paragraphs
+are the source of `cover-letters/shared.tex`.
+
+The [CITP Fellows Program page](https://citp.princeton.edu/programs/fellows-program)
+and [Interfolio posting](https://apply.interfolio.com/194712), checked on
+December 3, 2026, request a CV, research statement, cover letter, and three
+references, with no formatting requirements. Full consideration requires
+submission by **December 7, 2026, 11:59 p.m. EST**; the start date is
+September 1, 2027. Advisers named in the letter (Arvind Narayanan, Manoel
+Horta Ribeiro, Molly Crockett) are all listed as hiring for 2027-28; these are
+proposed connections, not confirmed mentoring arrangements.
+
+```sh
+latexmk -xelatex -outdir=output/build/cover-letters -jobname=citp -usepretex='\def\Program{citp}' cover-letter.tex
+cp output/build/cover-letters/citp.pdf output/pdf/ziyang-guo-citp-cover-letter.pdf
 ```
 
 ## UChicago DSI Scholars application version (November 2026)
@@ -99,21 +174,21 @@ The submission copy is `output/pdf/ziyang-guo-dsi-research-statement.pdf`.
 
 ## RegLab application version (October 2026)
 
-The RegLab cover letter is in `tex/reglab-cover-letter.tex`. Set
-`\jhuversionfalse` in the shared `cover-letter.tex` entry point to select it.
-It retains the automatic `\today` date. It uses the statement's `researchstatement` class
+The RegLab cover letter body is `cover-letters/body/reglab.tex`; select
+`reglab` in `cover-letter.tex`. It retains the automatic `\today` date, so
+recompiling re-dates it. It uses the statement's `researchstatement` class
 and body font, with a Northwestern Computer Science letterhead adapted from
 [Fumeng Yang's reference letter](https://www.fmyang.com/files/statements/GENERIC-letter_2023.pdf).
 The vector wordmark in `pic/northwestern-cs-letterhead.pdf` was extracted from
 that reference; the institutional address, recipient, date, and contact footer
-are editable LaTeX in the entry-point file. The current revision fits on one page
+are editable LaTeX in `cover-letters/format.tex` and the body file. The current revision fits on one page
 with 11-point body text. Compile with XeLaTeX.
 The compiled application PDF is
 `output/pdf/ziyang-guo-reglab-cover-letter.pdf`. Compile from the repository root:
 
 ```sh
-latexmk -xelatex -outdir=output/build/reglab cover-letter.tex
-cp output/build/reglab/cover-letter.pdf output/pdf/ziyang-guo-reglab-cover-letter.pdf
+latexmk -xelatex -outdir=output/build/cover-letters -jobname=reglab -usepretex='\def\Program{reglab}' cover-letter.tex
+cp output/build/cover-letters/reglab.pdf output/pdf/ziyang-guo-reglab-cover-letter.pdf
 ```
 
 The cover letter addresses the [RegLab posting](https://hai.stanford.edu/research/fellowship-programs#reglab)'s

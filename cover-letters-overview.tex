@@ -1,0 +1,107 @@
+% Overview of all cover letters, for reading them side by side.
+% Layout: dummy letterhead, the shared paragraphs with [placeholders] where
+% each letter substitutes its own identifiers, then one block per application
+% with that letter's identifiers and its one fit paragraph, then the
+% shared ending. Everything is pulled from cover-letters/shared.tex and
+% cover-letters/body/<id>.tex, so this file never needs its own copy of the text.
+% Compile with XeLaTeX. To produce a single letter, use cover-letter.tex.
+\documentclass{researchstatement}
+\input{cover-letters/format}
+\renewcommand{\LetterPDFTitle}{Cover Letters Overview}
+
+% --- Overview-only formatting ----------------------------------------------
+\newcommand{\Slot}[1]{\textcolor{northwesternpurple}{[#1]}}
+\newcommand{\OverviewSmall}{\setstretch{1.1}\fontsize{9pt}{11pt}\selectfont}
+
+% A labeled rule marking where the parallel content begins and ends.
+\newcommand{\ParallelMarker}[1]{%
+  \par\vspace{8pt}\noindent
+  {\OverviewSmall\color{northwesternpurple}%
+   \rule[2.5pt]{18pt}{.6pt}\hspace{6pt}\textbf{#1}\hspace{6pt}%
+   \leaders\hbox{\rule[2.5pt]{1pt}{.6pt}}\hfill\null}\par\vspace{4pt}}
+
+\newcounter{programblock}
+\newcommand{\ProgramHeading}{%
+  \par\vspace{14pt}\noindent
+  \begin{minipage}{\textwidth}
+    \setstretch{1.15}%
+    {\fontsize{12pt}{14pt}\selectfont\bfseries\color{northwesternpurple}%
+     School program \theprogramblock: \LetterLabel\par}
+    {\OverviewSmall\color{letterheadgray}\LetterNote\par}
+  \end{minipage}\par\vspace{4pt}}
+
+% The identifiers a letter substitutes into the letterhead and shared opening.
+\newcommand{\IdentifierRow}[2]{\textcolor{letterheadgray}{#1} & #2\\}
+\newcommand{\IdentifierTable}{%
+  \noindent{\OverviewSmall
+  \begin{tabular}{@{}l@{\hspace{10pt}}p{.8\textwidth}@{}}
+    \IdentifierRow{Recipient}{{\renewcommand{\\}{, }\LetterRecipient}}
+    \IdentifierRow{Salutation}{\Salutation}
+    \IdentifierRow{[program]}{\ProgramName}
+    \IdentifierRow{[start term]}{\StartTerm}
+    \IdentifierRow{[fit sentence]}{\FitPhrase}
+  \end{tabular}\par}\vspace{4pt}}
+
+% One block of parallel content: heading, identifiers, the fit paragraph.
+\newcommand{\ProgramBlock}[1]{%
+  \begingroup
+  \LoadLetter{#1}%
+  \stepcounter{programblock}%
+  \ProgramHeading
+  \IdentifierTable
+  \LetterSpecific\par
+  \endgroup}
+
+% A letter that keeps its own full text instead of the shared paragraphs.
+\newcommand{\StandaloneBlock}[1]{%
+  \begingroup
+  \LoadLetter{#1}%
+  \par\vspace{14pt}\noindent
+  \begin{minipage}{\textwidth}
+    \setstretch{1.15}%
+    {\fontsize{12pt}{14pt}\selectfont\bfseries\color{northwesternpurple}\LetterLabel\par}
+    {\OverviewSmall\color{letterheadgray}\LetterNote\par}
+  \end{minipage}\par\vspace{4pt}
+  \LetterBody\par
+  \endgroup}
+
+\begin{document}
+\LetterTypography
+\LetterFooter
+\fancyfoot[R]{{\setstretch{1}\fontsize{7pt}{8pt}\selectfont\textcolor{letterheadgray}{Cover letters overview\contactseparator\thepage}}}
+
+% --- Dummy letterhead --------------------------------------------------------
+\renewcommand{\LetterRecipient}{\Slot{recipient}\\\Slot{school and program address}}
+\renewcommand{\Salutation}{Dear Members of the \Slot{program} Searching Committee,}
+\renewcommand{\ProgramName}{\Slot{program}}
+\renewcommand{\StartTerm}{\Slot{start term}}
+\renewcommand{\FitPhrase}{\Slot{fit sentence}}
+\Letterhead
+\LetterAddressBlock
+
+% --- Shared content ----------------------------------------------------------
+\Salutation\par
+\SharedOpening\par
+\SharedResearch\par
+\SharedFuture\par
+
+% --- Parallel content: one block per application, in deadline order ----------
+\ParallelMarker{Program-specific content begins: one block per application}
+\ProgramBlock{citp}
+\ProgramBlock{jhu}
+\ProgramBlock{cornell}
+\ProgramBlock{simons-resolution}
+\ProgramBlock{princeton-nam}
+\ProgramBlock{sail}
+\ProgramBlock{dartmouth}
+\ParallelMarker{Program-specific content ends}
+
+% --- Shared ending -----------------------------------------------------------
+\SharedClosing\par
+
+% --- Earlier letter, kept with its full original text -------------------------
+\newpage
+\ParallelMarker{Earlier letter, not on the tracker: full text, no shared paragraphs}
+\StandaloneBlock{reglab}
+
+\end{document}

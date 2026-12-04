@@ -1,0 +1,30 @@
+% !TEX root = ../../cover-letters-overview.tex
+% UC Berkeley, Simons Institute - Resolution Postdoctoral Fellowship (AI safety and alignment).
+% The call asks for a "cover letter briefly describing your interest in the
+% position", placed inside the single application PDF.
+% ---- Fields: read once when the letter is loaded. ---------------------------
+\ifLetterSetup
+\renewcommand{\LetterLabel}{UC Berkeley Simons Institute, Resolution Postdoctoral Fellowship (AI safety and alignment)}
+\renewcommand{\LetterNote}{Deadline Dec 15, 2026. Cover letter required, inside the single application PDF.}
+\renewcommand{\LetterPDFTitle}{Simons Institute - Resolution Postdoctoral Fellowship Cover Letter}
+\renewcommand{\LetterDate}{\today}
+\renewcommand{\LetterRecipient}{%
+  Fellowship Selection Committee\\
+  Simons Institute for the Theory of Computing\\
+  University of California, Berkeley\\
+  121 Calvin Lab \#2190\\
+  Berkeley, CA 94720-2190}
+\renewcommand{\Salutation}{Dear Members of the Selection Committee,}
+
+% Identifiers for the shared opening paragraph.
+\renewcommand{\ProgramName}{the Simons Institute--Resolution Postdoctoral Fellowship}
+\renewcommand{\StartTerm}{August 2027}
+\renewcommand{\FitPhrase}{These tools apply to human oversight of AI, this fellowship's focus.}
+\else
+% ---- Text: ONE paragraph on the specific fit with this program or lab. It is
+% ---- placed after the three shared paragraphs and before the shared ending.
+The decision task in human oversight and AI safety can be seen as an information problem, where the oversight helps only when the overseer holds, or can verify, information the system does not already use. 
+At the Simons Institute, I would develop my measures, built on Bayesian decision theory and proper scoring rules, into a theory of when oversight retains value as the capability gap between overseer and system grows. 
+I would also study elicitation as mechanism design, with a lot of promising questions like which scoring rules elicit complementary and verifiable information from a capable model, and what guarantees hold without ground truth. 
+These directions connect to scalable oversight in AI alignment and to the Institute's computational lens on economics and game theory, and I would look forward to working with the Research Pods on AI and TCS and on Machine Learning.
+\fi

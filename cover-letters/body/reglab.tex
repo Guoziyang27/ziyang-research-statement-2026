@@ -1,3 +1,21 @@
+% !TEX root = ../../cover-letters-overview.tex
+% Stanford RegLab Postdoctoral Fellowship (October 2026).
+% Written before cover-letters/shared.tex existed: the full original text is
+% kept verbatim in \LetterBody, so this letter does not use the shared paragraphs.
+% ---- Fields: read once when the letter is loaded. ---------------------------
+\ifLetterSetup
+\renewcommand{\LetterLabel}{Stanford RegLab Postdoctoral Fellowship}
+\renewcommand{\LetterNote}{October 2026 letter. Not on the application tracker. Full original text, no shared paragraphs.}
+\renewcommand{\LetterPDFTitle}{RegLab Postdoctoral Fellowship Cover Letter}
+\renewcommand{\LetterDate}{\today}
+\renewcommand{\LetterRecipient}{%
+  RegLab Search Committee\\
+  Stanford University\\
+  559 Nathan Abbott Way\\
+  Stanford, CA 94305}
+\LetterStandalonetrue  % the text below is the whole letter; no shared paragraphs
+\else
+% ---- Text: the full letter, typeset as is. ------------------------------------
 Dear Members of the RegLab Search Committee,
 
 I am submitting my application for the RegLab Postdoctoral Fellowship. 
@@ -36,3 +54,4 @@ I appreciate your consideration and look forward to hearing from you.
 
 Sincerely,\\
 Ziyang Guo
+\fi

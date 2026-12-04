@@ -1,84 +1,22 @@
+% Cover letter for one application. Choose the program on the \Program line
+% below, then compile this file with XeLaTeX.
+%
+%   citp               Princeton CITP Fellows Program (Dec 7, 2026)
+%   jhu                Johns Hopkins DSAI Postdoctoral Fellowship (Dec 11, 2026)
+%   cornell            Cornell Empire AI / Foundational AI Fellows (Dec 15, 2026)
+%   simons-resolution  UC Berkeley Simons Institute, Resolution Fellowship (Dec 15, 2026)
+%   princeton-nam      Princeton Natural and Artificial Minds (Dec 31, 2026)
+%   sail               Stanford SAIL Postdoctoral Fellows Program (Jan 4, 2027)
+%   dartmouth          Dartmouth QSS and Computer Science (Jan 5, 2027)
+%   reglab             Stanford RegLab (October 2026; keeps its own full text)
+%
+% Each name is a file in cover-letters/body/. The shared paragraphs are in
+% cover-letters/shared.tex; cover-letters-overview.tex shows all letters at once.
+\providecommand{\Program}{jhu}
+
 \documentclass{researchstatement}
-
-% Version selection: true = JHU DSAI; false = Stanford RegLab.
-\newif\ifjhuversion
-\jhuversiontrue
-
-\ifjhuversion
-  \hypersetup{pdftitle={Ziyang Guo - JHU DSAI Postdoctoral Fellowship Cover Letter},pdfauthor={Ziyang Guo}}
-\else
-  \hypersetup{pdftitle={Ziyang Guo - RegLab Postdoctoral Fellowship Cover Letter},pdfauthor={Ziyang Guo}}
-\fi
-
-% Letterhead adapted from Fumeng Yang's Northwestern cover letter:
-% https://www.fmyang.com/files/statements/GENERIC-letter_2023.pdf
-\definecolor{northwesternpurple}{HTML}{4E2A84}
-\definecolor{letterheadgray}{HTML}{808087}
-\definecolor{hookcolor}{HTML}{D7CFE6}
-\newcommand{\contactseparator}{\hspace{5pt}\textcolor{letterheadgray}{\rule[-1pt]{.4pt}{7pt}}\hspace{5pt}}
-
+\input{cover-letters/format}
+\LoadLetter{\Program}
 \begin{document}
-
-% Shared typography and contact footer for both application versions.
-\microtypesetup{expansion=false}
-\setlength{\emergencystretch}{1em}
-\setlength{\parfillskip}{0pt plus 1fil}
-\def\nespace{\hskip\fontdimen2\font minus\fontdimen4\font\relax}
-\frenchspacing
-\raggedbottom
-\setstretch{1.3}
-\fontsize{11pt}{11pt}\selectfont
-
-\fancyhf{}
-\fancyfoot[L]{{\setstretch{1}\fontsize{7pt}{8pt}\selectfont
-  \textcolor{northwesternpurple}{Ziyang Guo}\contactseparator
-  \textcolor{letterheadgray}{\href{https://ziyangguo.com/}{ziyangguo.com}}\contactseparator
-  \textcolor{letterheadgray}{\href{mailto:ziyang.guo@northwestern.edu}{ziyang.guo@northwestern.edu}}}}
-
-% Vector department wordmark at left; editable institutional address at right.
-\noindent
-\begin{minipage}[t]{.56\textwidth}
-  \vspace{0pt}
-  \includegraphics[width=2in]{pic/northwestern-cs-letterhead.pdf}
-\end{minipage}\hfill
-\begin{minipage}[t]{1.62in}
-  \vspace{0pt}
-  \setstretch{1}\fontsize{7pt}{8.4pt}\selectfont\color{letterheadgray}
-  Northwestern University\\
-  Department of Computer Science\\
-  Mudd Hall\\
-  2233 Tech Drive, Third Floor\\
-  Evanston, Illinois, 60208
-\end{minipage}\par
-
-\vspace{12pt}
-\ifjhuversion
-  % Preserve the JHU draft date; update before submission.
-  November 15, 2026\par
-\else
-  \today\par
-\fi
-
-\vspace{8pt}
-{\setstretch{1}\fontsize{9pt}{11pt}\selectfont
-\ifjhuversion
-  Postdoctoral Fellowship Search Committee\\
-  Data Science and AI Institute\\
-  Johns Hopkins University\\
-  6225 Smith Avenue\\
-  Baltimore, MD 21209\par
-\else
-  RegLab Search Committee\\
-  Stanford University\\
-  559 Nathan Abbott Way\\
-  Stanford, CA 94305\par
-\fi}
-
-\vspace{10pt}
-\ifjhuversion
-  \input{tex/jhu-cover-letter}
-\else
-  \input{tex/reglab-cover-letter}
-\fi
-
+\MakeCoverLetter
 \end{document}

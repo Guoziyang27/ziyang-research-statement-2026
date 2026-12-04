@@ -1,0 +1,52 @@
+% !TEX root = ../cover-letters-overview.tex
+% Content shared by every cover letter. Edit here once; all letters and the
+% overview (cover-letters-overview.tex) pick up the change.
+%
+% A letter is: salutation, the three shared paragraphs below (starting,
+% previous research, future work), ONE program-specific fit paragraph from
+% cover-letters/body/<id>.tex, then the shared ending.
+%
+% The file has four parts, selected by \SharedPart. \SharedOpening,
+% \SharedResearch, \SharedFuture and \SharedClosing (cover-letters/format.tex)
+% each read this file at the spot where the text is typeset, so clicking the
+% text in the PDF (SyncTeX) lands on the line below. Keep the \ifcase, \or and
+% \fi lines.
+%
+% The opening uses three per-program identifiers that each body file sets:
+%   \ProgramName  the position, e.g. "the postdoctoral track of the CITP Fellows Program"
+%   \StartTerm    e.g. "September 2027"
+%   \FitPhrase    one full sentence tying the research to the program, e.g.
+%                 "This research bears directly on CITP's AI, Data Science and Society area."
+\ifcase\SharedPart
+% ---- Paragraph 1 (\SharedOpening): starting. Who I am and what I study. ------
+I am applying for \ProgramName{} beginning in \StartTerm. I am a final-year PhD candidate in Computer Science at Northwestern University, advised by Jessica Hullman, with expected completion in 2027. 
+My research puts the human decision-maker into the design of machine learning principles, with a specific focus on \textit{human-AI complementarity}, where the human-AI team should outperform either human or AI alone.
+The heart of my research involves training, explaining, and evaluating machine learning models, building upon insights from fields like economics and HCI.
+\FitPhrase
+% I pursue advancement in machine learning, with a specific focus on  combine statistical decision theory, machine learning, and behavioral experiments to study \FitPhrase: when AI informs consequential decisions that people remain accountable for, does it improve them?
+\or
+% ---- Paragraph 2 (\SharedResearch): previous research. ----------------------
+% Condensed from tex/2_current_work.tex (research statement, Lines 1 and 2).
+My research aims to build AI decision supports with complementarity over human decision-maker, and guide individuals toward higher decision quality.
+A defining feature of my work is its connection from rigorous theory from theoretical computer science and economics to frontier machine learning techniques, with validation on human subject experiments.
+% My first line of work formalizes and estimates complementarity.
+I first identify the reason of failure of complementarity as bad signal design for communication and low level of potential complementary information offered by AI, with theoretically justified methods and frontier AI models and explanations (FAccT 2024, ICLR 2026, ICML 2026). 
+% As an exemplified project, I reanalyze three highly-cited papers in the field of human-AI collaboration, with the framework I built for quantifying the potential and sources of errors in achieving complementarity, and find that over-/under-reliance, which has long been seen as the main reason for failure, explains only a small fraction of the loss, while 
+% My ICLR 2026 and ICML 2026 papers formalize how much of the value of AI recommendations and explanations is complementary, not already captured by the human. 
+Then I design targetted interventions with novel explanation techniques (ICLR 2026) that directs decision-makers to evidence that complements their own decisions, and LLM post-training framework (NeurIPS 2026) that fine-tunes an LLM to extract signals that complement an upstream agent's decisions.
+In crowdsourced experiments with 421 and 232 participants, both significantly outperform strong complementarity-agnostic baselines.
+\or
+% ---- Paragraph 3 (\SharedFuture): future work. -----------------------------
+% Condensed from tex/3_future_work.tex (research statement, both future agendas).
+Going forward, I will extend my work on complementarity to complex, realistic tasks with domain experts. 
+Many settings, like scientific review, lack a single ground truth or observable utility, so I will develop benchmarks with verified, robust downstream outcomes and a family of scoring rules representing different decision utilities. 
+My ongoing work starts there, comparing LLM-written reviews against what human reviews already mention.
+I will also study how to elicit what experts already know, which a final decision only partly reveals, and train agents to complement these baselines. 
+My long-term goal is to lead an independent research program that makes complementarity an achievable design target for AI decision support.
+\or
+% ---- Ending (\SharedClosing): thanks and signature. -------------------------
+i welcome the opportunity to discuss how my background aligns with and furthers the goals of \ProgramName{}. Thank you for considering my application and looking forward to hearing from you.
+
+Sincerely,\\
+Ziyang Guo
+\fi

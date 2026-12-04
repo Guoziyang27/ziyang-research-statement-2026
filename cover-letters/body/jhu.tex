@@ -1,0 +1,32 @@
+% !TEX root = ../../cover-letters-overview.tex
+% Johns Hopkins DSAI Postdoctoral Fellowship.
+% The original November 2026 opening and research paragraphs were replaced by
+% the shared ones (cover-letters/shared.tex); the two paragraphs below are
+% unchanged from that draft.
+% ---- Fields: read once when the letter is loaded. ---------------------------
+\ifLetterSetup
+\renewcommand{\LetterLabel}{Johns Hopkins DSAI Postdoctoral Fellowship}
+\renewcommand{\LetterNote}{Deadline Dec 11, 2026. Cover letter required. Not on the application tracker.}
+\renewcommand{\LetterPDFTitle}{JHU DSAI Postdoctoral Fellowship Cover Letter}
+% Preserve the JHU draft date; update before submission.
+\renewcommand{\LetterDate}{November 15, 2026}
+\renewcommand{\LetterRecipient}{%
+  Postdoctoral Fellowship Search Committee\\
+  Data Science and AI Institute\\
+  Johns Hopkins University\\
+  6225 Smith Avenue\\
+  Baltimore, MD 21209}
+\renewcommand{\Salutation}{Dear Members of the Search Committee,}
+
+% Identifiers for the shared opening paragraph.
+\renewcommand{\ProgramName}{the Johns Hopkins University Data Science and AI Institute Postdoctoral Fellowship}
+\renewcommand{\StartTerm}{Fall 2027}
+\renewcommand{\FitPhrase}{I see DSAI as a natural home for this work and its extension to clinical decisions.}
+\else
+% ---- Text: ONE paragraph on the specific fit with this program or lab. It is
+% ---- placed after the three shared paragraphs and before the shared ending.
+At DSAI, I would evaluate AI assistance conditioned on domain experts' initial judgments in scientific review and extend this approach to clinical decision support through collaborations at Hopkins.
+I am particularly interested in working with Mark Dredze on evaluating language systems relative to users' expertise and informational needs, which offers a direct connection to my work that uses human existing information as a baseline for AI to improve over. 
+% Benjamin Van Durme's work on language understanding and information access offers a further connection to evidence-grounded assistants. 
+DSAI's interdisciplinary community would allow me to connect these perspectives while contributing expertise in decision-theoretic evaluation, LLM post-training, and human-subject experiments.
+\fi

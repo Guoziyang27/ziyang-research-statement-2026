@@ -1,0 +1,119 @@
+% !TEX root = ../cover-letters-overview.tex
+% Shared format for every cover letter: letterhead, typography, footer.
+% Not compiled on its own. The root file cover-letter.tex inputs this file,
+% loads the chosen body file with \LoadLetter{<id>}, then calls
+% \MakeCoverLetter; cover-letters-overview.tex reuses the same pieces. The
+% \documentclass line lives in those two root files so that editors (for
+% example LaTeX Workshop in VS Code) recognize them as the files to build.
+
+% Letterhead adapted from Fumeng Yang's Northwestern cover letter:
+% https://www.fmyang.com/files/statements/GENERIC-letter_2023.pdf
+\definecolor{northwesternpurple}{HTML}{4E2A84}
+\definecolor{letterheadgray}{HTML}{808087}
+\definecolor{hookcolor}{HTML}{D7CFE6}
+\newcommand{\contactseparator}{\hspace{5pt}\textcolor{letterheadgray}{\rule[-1pt]{.4pt}{7pt}}\hspace{5pt}}
+
+% ---------------------------------------------------------------------------
+% Per-letter fields. Each body file (cover-letters/body/<id>.tex) sets these
+% with \renewcommand in its first part, and holds the letter text in its second.
+% ---------------------------------------------------------------------------
+\newcommand{\LetterLabel}{}      % school and program, heading in the overview
+\newcommand{\LetterNote}{}       % deadline and requirement note, overview only
+\newcommand{\LetterPDFTitle}{Cover Letter}
+\newcommand{\LetterDate}{\today}
+\newcommand{\LetterRecipient}{}  % recipient address block, lines separated by \\
+\newcommand{\Salutation}{Dear Members of the Search Committee,}
+% Identifiers used inside the shared paragraphs (cover-letters/shared.tex):
+\newcommand{\ProgramName}{}      % "I am applying for <ProgramName> ..."
+\newcommand{\StartTerm}{}        % "... beginning in <StartTerm>."
+\newcommand{\FitPhrase}{}        % one full sentence closing the opening paragraph
+
+% A body file is read twice. \LoadLetter{<id>} reads its fields; \LetterSpecific
+% reads its text at the spot where it is typeset. The text is deliberately not
+% stored in a macro: that way a click on it in the PDF (SyncTeX) lands on its
+% line in the body file.
+\newif\ifLetterSetup
+\newif\ifLetterStandalone   % true: the text is the whole letter (RegLab)
+\newcommand{\LetterFile}{}
+\newcommand{\LoadLetter}[1]{%
+  \edef\LetterFile{cover-letters/body/#1}%
+  \LetterSetuptrue\input{\LetterFile}\LetterSetupfalse}
+\newcommand{\LetterSpecific}{\LetterSetupfalse\input{\LetterFile}}
+
+% Shared paragraphs, read from the four parts of cover-letters/shared.tex:
+% starting, previous research, future work, ending.
+\newcommand{\SharedPart}{0}
+\newcommand{\InputShared}[1]{\renewcommand{\SharedPart}{#1}\input{cover-letters/shared}}
+\newcommand{\SharedOpening}{\InputShared{0}}
+\newcommand{\SharedResearch}{\InputShared{1}}
+\newcommand{\SharedFuture}{\InputShared{2}}
+\newcommand{\SharedClosing}{\InputShared{3}}
+
+% The letter body. The RegLab letter, written before the shared file existed,
+% sets \LetterStandalonetrue and supplies its full original text instead.
+\newcommand{\LetterBody}{%
+  \ifLetterStandalone
+    \LetterSpecific\par
+  \else
+    \Salutation\par
+    \SharedOpening\par
+    \SharedResearch\par
+    \SharedFuture\par
+    \LetterSpecific\par
+    \SharedClosing\par
+  \fi}
+
+\AtBeginDocument{\hypersetup{pdftitle={Ziyang Guo - \LetterPDFTitle},pdfauthor={Ziyang Guo}}}
+
+% ---------------------------------------------------------------------------
+% Layout pieces, reused by the single letters and by the overview.
+% ---------------------------------------------------------------------------
+\newcommand{\LetterTypography}{%
+  \microtypesetup{expansion=false}%
+  \setlength{\emergencystretch}{1em}%
+  \setlength{\parfillskip}{0pt plus 1fil}%
+  \def\nespace{\hskip\fontdimen2\font minus\fontdimen4\font\relax}%
+  \frenchspacing
+  \raggedbottom
+  \setstretch{1.3}%
+  \fontsize{11pt}{11pt}\selectfont}
+
+\newcommand{\LetterFooter}{%
+  \fancyhf{}%
+  \fancyfoot[L]{{\setstretch{1}\fontsize{7pt}{8pt}\selectfont
+    \textcolor{northwesternpurple}{Ziyang Guo}\contactseparator
+    \textcolor{letterheadgray}{\href{https://ziyangguo.com/}{ziyangguo.com}}\contactseparator
+    \textcolor{letterheadgray}{\href{mailto:ziyang.guo@northwestern.edu}{ziyang.guo@northwestern.edu}}}}}
+
+% Vector department wordmark at left; editable institutional address at right.
+\newcommand{\Letterhead}{%
+  \noindent
+  \begin{minipage}[t]{.56\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=2in]{pic/northwestern-cs-letterhead.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{1.62in}
+    \vspace{0pt}
+    \setstretch{1}\fontsize{7pt}{8.4pt}\selectfont\color{letterheadgray}
+    Northwestern University\\
+    Department of Computer Science\\
+    Mudd Hall\\
+    2233 Tech Drive, Third Floor\\
+    Evanston, Illinois, 60208
+  \end{minipage}\par}
+
+% Date and recipient block under the letterhead.
+\newcommand{\LetterAddressBlock}{%
+  \vspace{12pt}
+  \LetterDate\par
+  \vspace{8pt}
+  {\setstretch{1}\fontsize{9pt}{11pt}\selectfont
+  \LetterRecipient\par}
+  \vspace{10pt}}
+
+\newcommand{\MakeCoverLetter}{%
+  \LetterTypography
+  \LetterFooter
+  \Letterhead
+  \LetterAddressBlock
+  \LetterBody}
